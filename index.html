@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-d="a" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>تصميم مقترح لموقع الشيخ عبد الرزاق البدر (نموذج غير رسمي)</title>
+<meta name="description" content="نموذج مقترح للعرض فقط، وليس الموقع الرسمي.">
+<meta property="og:title" content="تصميم مقترح لموقع الشيخ عبد الرزاق البدر">
+<meta property="og:description" content="نموذج للعرض فقط، وليس الموقع الرسمي.">
+<link rel="icon" id="fav" type="image/svg+xml" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@400;500;600;700&family=Alexandria:wght@300;400;500;600&family=Gulzar&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:1.125rem;line-height:1.8;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2,h3,.fa{text-wrap:balance}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:var(--read)}
+section{scroll-margin-top:80px}
+
+/* ───────── أدوات المعاينة: ليست جزءًا من التصميم ───────── */
+.tools{position:sticky;top:0;z-index:50;background:#111;color:#eee;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.875rem;line-height:1.4}
+.tools .in{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:8px 16px}
+.tools .note{margin-inline-end:auto;color:#bbb}
+.seg[hidden]{display:none!important}
+.seg{display:flex;border:1px solid #555;border-radius:6px;overflow:hidden}
+.seg button{background:none;border:0;min-height:36px;padding:4px 12px;cursor:pointer;color:#ddd;white-space:nowrap}
+.seg button+button{border-inline-start:1px solid #555}
+.seg button[aria-pressed=true]{background:#eee;color:#111;font-weight:600}
+.tools .adm{display:flex;align-items:center;min-height:38px;padding:4px 14px;border-radius:6px;background:#d9ae62;color:#111;font-weight:600}
+.tools :focus-visible{outline-color:#fff;outline-offset:-3px}
+
+/* ───────── ألوان وخطوط كل اتجاه ───────── */
+[data-d=a]{--display:"Aref Ruqaa",serif;--text:"IBM Plex Sans Arabic",sans-serif;--read:"IBM Plex Sans Arabic",sans-serif;
+  --band:#1c0b1a;--bandink:#f7f1f5;--bandmute:#c9b6c5;--brass:#d9ae62}
+[data-d=a][data-theme=light]{--bg:#f3f0f3;--card:#fff;--ink:#241322;--mute:#6a5767;--line:#dcd3da;--accent:#7a5212}
+[data-d=a][data-theme=dark]{--bg:#130812;--card:#201120;--ink:#f1e9ef;--mute:#b7a5b4;--line:#3a2738;--accent:#d9ae62}
+
+[data-d=b]{--display:"Reem Kufi",sans-serif;--text:"Readex Pro",sans-serif;--read:"Readex Pro",sans-serif}
+[data-d=b][data-theme=light]{--bg:#f1f5f4;--card:#fff;--ink:#0c2b25;--mute:#48645d;--line:#cbd9d4;--accent:#0c6650;--sky1:#a9cfd6;--sky2:#eef0e4;--st1:#fbfbf7;--st2:#5c6d6a;--col:#e2e8e4;--floor:#cfdcd6;--kursi:#5d3a22;--k2:#8a5c39;--cush:#0c6650}
+[data-d=b][data-theme=dark]{--bg:#071a19;--card:#0e2725;--ink:#e6f1ed;--mute:#9dbab2;--line:#1f403b;--accent:#66cda9;--sky1:#0a1f3a;--sky2:#2c4b62;--st1:#c9d6d1;--st2:#33504c;--col:#6f8984;--floor:#12302d;--kursi:#2c1c12;--k2:#5e4029;--cush:#2f8f73}
+
+[data-d=c]{--display:"Gulzar",serif;--text:"Alexandria",sans-serif;--read:"Alexandria",sans-serif;--gold:#e3c274;--l1:#641824;--l2:#17344f;--l3:#1f4a3a;--l4:#4d2f1d;--wood:#4b2f1f;--wood2:#6b4630}
+[data-d=c][data-theme=light]{--bg:#f6f6f5;--wall:#e4e6e7;--card:#fff;--ink:#211a17;--mute:#5f5752;--line:#d4d1ce;--accent:#6d1a26;--onacc:#fff}
+[data-d=c][data-theme=dark]{--bg:#120e0d;--wall:#211916;--card:#1e1715;--ink:#f1ebe5;--mute:#b8aaa0;--line:#3b2f2a;--accent:#e3c274;--onacc:#211a17}
+
+/* ───────── مشترك ───────── */
+.search{position:relative}
+.search input{width:100%;min-height:56px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 20px;font-size:1.0625rem;border-radius:var(--r,8px)}
+.search input::placeholder{color:var(--mute);opacity:1}
+.res{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r,8px);max-height:340px;overflow:auto;box-shadow:0 18px 40px rgb(0 0 0/.22)}
+.res:empty{display:none}
+.res button{width:100%;background:none;border:0;text-align:start;cursor:pointer}
+.res a,.res button,.res p{display:flex;justify-content:space-between;gap:16px;padding:11px 18px;font-size:1rem;line-height:1.6}
+.res :is(a,button)+:is(a,button){border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.res :is(a,button):hover{color:var(--accent)}
+.res span:last-child{color:var(--mute);white-space:nowrap;font-size:.9375rem}
+.foot{color:var(--mute);font-size:.9375rem;padding-block:28px}
+
+/* ═════════ أ: الامتداد ═════════ */
+.A header{background:var(--band);color:var(--bandink);position:relative}
+.A header::before{content:"";position:absolute;inset:0;background:var(--girih) center/132px;opacity:.13;-webkit-mask:linear-gradient(to left,#000,transparent 85%);mask:linear-gradient(to left,#000,transparent 85%)}
+[dir=ltr] .A header::before{-webkit-mask:linear-gradient(to right,#000,transparent 85%);mask:linear-gradient(to right,#000,transparent 85%)}
+.A .top{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding-block:60px 56px}
+.A .off{color:var(--brass);font-weight:500}
+.A h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.4vw,4.5rem);line-height:1.45;margin-block:4px 14px}
+[lang=en] .A h1,[lang=id] .A h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.25;margin-block:10px 14px}
+.A .hadith{color:var(--bandmute);max-width:34em;font-size:1.0625rem}
+.A .now{border:1px solid rgb(217 174 98/.45);border-radius:14px;padding:26px 28px;background:rgb(28 11 26/.78)}
+.A .now .k{color:var(--brass);font-size:.9375rem}
+.A .now h2{font-size:1.3rem;font-weight:500;line-height:1.7;margin:4px 0 16px}
+.A audio{width:100%;height:44px;display:block}
+.A nav{position:relative}
+.A nav ul{display:flex;gap:4px}
+.A nav a{display:flex;align-items:center;min-height:50px;padding:6px 20px;border-radius:10px 10px 0 0;color:var(--bandink);transition:background .2s}
+.A nav a:hover{background:rgb(255 255 255/.1)}
+.A nav a[aria-current]{background:var(--bg);color:var(--ink);font-weight:600}
+.A main{padding-block:40px 24px}
+.A .grid{display:grid;grid-template-columns:1.7fr 1fr;gap:48px;margin-top:44px}
+.A h2.t{font-family:var(--display);font-size:2rem;font-weight:700;line-height:1.5;margin-bottom:10px}
+.A .list li{border-top:1px solid var(--line)}
+.A .list a{display:flex;justify-content:space-between;gap:20px;padding:15px 2px;line-height:1.7}
+.A .list a:hover{color:var(--accent)}
+.A .list .n{color:var(--accent);font-weight:600;white-space:nowrap}
+.A .books{margin-top:56px}
+.A .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;border-bottom:6px solid var(--brass)}
+.A .serm{margin-top:52px}
+.A .bk{width:100%;height:100%;border:0;cursor:pointer;aspect-ratio:5/7;background:var(--band);color:var(--bandink);display:grid;place-items:center;text-align:center;padding:14px;font-family:var(--display);font-size:1.25rem;line-height:1.75;box-shadow:inset 0 0 0 7px var(--band),inset 0 0 0 8px var(--brass);transition:transform .25s}
+.A .bk img{max-width:100%;max-height:150px;object-fit:contain}
+.A .bk:hover{transform:translateY(-6px)}
+
+/* ═════════ ب: الروضة ═════════ */
+.B header .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.B .brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:600;font-size:1.25rem;white-space:nowrap}
+.B .brand svg{width:34px;height:34px;color:var(--accent)}
+.B nav ul{display:flex;flex-wrap:wrap}
+.B nav a{display:flex;align-items:center;min-height:44px;padding:4px 13px;font-size:1rem}
+.B nav a:hover,.B nav a[aria-current]{color:var(--accent)}
+.B nav a[aria-current]{font-weight:600}
+.B .hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
+.B .hero svg.scene{display:block;width:100%;height:clamp(300px,42vw,540px)}
+.B .plate{background:var(--card);margin-top:-44px;position:relative;padding:34px 42px 38px;display:grid;grid-template-columns:1.15fr 1fr;gap:24px 56px;align-items:center;border-radius:3px;border-top:5px solid var(--accent)}
+.B h1{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.7vw,3rem);line-height:1.45}
+.B .off{color:var(--mute)}
+.B h2{font-size:1.6rem;font-weight:600;line-height:1.5;margin-bottom:14px}
+.B .sci{margin-top:68px}
+.B .sci ul{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.B .sci a{display:block;background:var(--card);padding:22px 24px;height:100%;transition:background .2s,color .2s}
+.B .sci a:hover{background:var(--accent);color:var(--bg)}
+.B .sci a:hover span{color:inherit}
+.B .sci b{display:block;font-weight:500;font-size:1.1875rem;line-height:1.6}
+.B .sci span{color:var(--mute);font-size:1rem}
+.B .two{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;margin-top:68px}
+.B .two li a{display:block;padding:13px 0;border-bottom:1px solid var(--line);line-height:1.75}
+.B .two li a:hover{color:var(--accent)}
+
+/* ═════════ ج: خزانة العالِم ═════════ */
+.C{font-weight:300}
+.C header{background:linear-gradient(var(--bg),var(--wall))}
+.C nav ul{display:flex;flex-wrap:wrap;justify-content:center;padding-top:14px}
+.C nav a{display:flex;align-items:center;min-height:46px;padding:4px 17px;font-size:1rem;font-weight:400}
+.C nav a:hover,.C nav a[aria-current]{color:var(--accent)}
+.C nav a[aria-current]{font-weight:600}
+.C .who{text-align:center;padding-block:26px 44px}
+.C .off{color:var(--accent);font-weight:500}
+.C h1{font-family:var(--display);font-weight:400;font-size:clamp(2.35rem,6.7vw,5.4rem);line-height:2.1;margin-block:30px 0}
+[lang=en] .C h1,[lang=id] .C h1{font-family:"Amiri",serif;font-size:clamp(2.1rem,5vw,4rem);line-height:1.3;margin-block:10px 16px}
+.C .say{color:var(--mute);margin-bottom:28px}
+.C .search{max-width:640px;margin-inline:auto;text-align:start}
+/* الرف: سماكة كل مجلد من عدد دروسه */
+.shelf8{display:flex;align-items:flex-end;justify-content:center;gap:3px;width:min(1120px,100% - 40px);margin-inline:auto}
+.shelf8 li{flex:var(--w) 1 0;min-width:106px}
+.vol{position:relative;display:grid;grid-template-rows:1fr auto;height:var(--h);color:var(--gold);text-align:center;border-radius:5px 5px 2px 2px/9px 9px 2px 2px;padding:62px 9px 54px;transition:transform .3s cubic-bezier(.2,.8,.3,1);
+ background:linear-gradient(90deg,rgb(0 0 0/.5),rgb(0 0 0/.08) 14%,rgb(255 255 255/.13) 42%,rgb(0 0 0/.05) 74%,rgb(0 0 0/.55)),var(--lea)}
+.vol::before,.vol::after{content:"";position:absolute;inset-inline:0;height:17px;border-block:2px solid var(--gold);background:linear-gradient(rgb(255 255 255/.13),rgb(0 0 0/.28));opacity:.88}
+.vol::before{top:27px}.vol::after{bottom:27px}
+.vol:hover{transform:translateY(-14px)}
+.vol b{align-self:center;font:700 clamp(1.25rem,2vw,1.7rem)/1.6 "Amiri",serif}
+.vol span{font-size:.9375rem;font-weight:400;line-height:1.45;border-top:1px solid rgb(227 194 116/.5);padding-top:9px}
+[lang=en] .vol b,[lang=id] .vol b{font-size:1.125rem;line-height:1.35}
+.board{height:24px;background:linear-gradient(var(--wood2),var(--wood) 40%);box-shadow:0 16px 26px -6px rgb(0 0 0/.42);position:relative}
+.C h2{font-size:1.5rem;font-weight:500;line-height:1.6}
+.C .wk{margin-top:76px}
+.gantt{margin-top:18px}
+.gantt .hd,.gantt .ln{display:grid;grid-template-columns:repeat(7,1fr);gap:0 4px}
+.gantt .hd span{text-align:center;padding:8px 2px;font-size:1rem;font-weight:400;color:var(--mute);border-bottom:1px solid var(--line)}
+.gantt .hd .now{color:var(--accent);font-weight:600;border-bottom:3px solid var(--accent)}
+.gantt .it{margin-top:14px}
+.gantt .bar{background:var(--accent);color:var(--onacc);border-radius:5px;min-height:64px;padding:12px 20px;display:flex;flex-direction:column;justify-content:center;line-height:1.6;font-weight:500;overflow-wrap:anywhere}
+.gantt small{font-size:1rem;font-weight:300}
+.gantt .cap{display:none}
+.C .late{margin-top:72px}
+.C .late :is(a,button){font-size:1.125rem;padding-block:17px}
+.C .three{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:72px}
+
+/* ───────── الدروس الأسبوعية والقوائم ───────── */
+.rows li{border-bottom:1px solid var(--line)}
+.rows a,.rows button{display:flex;justify-content:space-between;gap:20px;width:100%;padding:14px 0;line-height:1.75;background:none;border:0;text-align:start;cursor:pointer;font-weight:inherit}
+.rows a:hover,.rows button:hover{color:var(--accent)}
+.rows b{color:var(--accent);font-weight:500;white-space:nowrap}
+.panel li{display:grid;grid-template-columns:11em 1fr;gap:4px 24px;padding-block:12px}
+.panel li+li{border-top:1px solid var(--line)}
+.panel strong{color:var(--accent);font-weight:600}
+.panel .pl{display:block;color:var(--mute);font-size:1rem}
+.panel .none{color:var(--mute)}
+.golive{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;color:var(--accent);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px;font-weight:500}
+.A .wk{margin-top:44px}
+.A .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.A .days button{min-height:52px;border:0;border-radius:10px 10px 0 0;background:color-mix(in srgb,var(--line) 55%,transparent);cursor:pointer;padding:4px}
+.A .days [aria-pressed=true]{background:var(--band);color:var(--bandink);font-weight:600}
+.A .days .now::after,.B .marks .now::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:2px auto 0}
+.A .wk .panel{background:var(--band);--line:rgb(217 174 98/.3);--accent:var(--brass);--mute:var(--bandmute);color:var(--bandink);padding:22px 28px;border-radius:0 0 14px 14px}
+.A .side section+section{margin-top:36px}
+.B .wk{margin-top:60px}
+.B .wk article{display:grid;grid-template-columns:1fr auto;gap:14px 48px;align-items:center;padding-block:24px;border-top:1px solid var(--line)}
+.B .wk h3{font-size:1.25rem;font-weight:500;line-height:1.7}
+.B .wk article p{color:var(--mute);font-size:1rem}
+.B .wk article strong{color:var(--accent);font-weight:600}
+.B .marks{display:flex;gap:6px}
+.B .marks li{min-width:74px;padding:9px 6px;text-align:center;font-size:.9375rem;line-height:1.4;border-radius:4px;color:var(--mute);border:1px dashed var(--line)}
+.B .marks .on{background:var(--accent);color:var(--bg);border:1px solid var(--accent);font-weight:500}
+dialog{border:0;border-radius:14px;padding:30px;width:min(620px,100% - 32px);max-height:80vh;overflow:auto;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog h2{font-size:1.5rem;line-height:1.6}dialog .m{color:var(--mute);font-size:1rem;margin-bottom:14px}
+dialog img{max-width:100%;max-height:320px;border-radius:8px;display:block;margin-block:14px}
+dialog .bd{white-space:pre-line}
+dialog button{margin-top:22px;min-height:46px;padding:6px 26px;border-radius:8px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}
+
+/* ───────── الشاشات الصغيرة ───────── */
+@media(max-width:940px){
+  .A .top,.A .grid,.B .plate,.B .two{grid-template-columns:1fr;gap:32px}
+  .A .top{padding-block:36px 28px}
+  .B .two{gap:52px}
+  .A nav ul{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:22px}
+  .A nav a,.A nav a[aria-current]{justify-content:center;text-align:center;border-radius:9px;padding:6px;border:1px solid rgb(217 174 98/.38);background:none;color:var(--bandink);line-height:1.4;font-size:1rem}
+  .A nav a[aria-current]{background:var(--brass);color:#1c0b1a}
+  .A .shelf{grid-template-columns:repeat(3,1fr)}.A .shelf li:nth-child(n+4){display:none}
+  .B header .bar{flex-direction:column;align-items:stretch;gap:10px}
+  .B nav ul{display:grid;grid-template-columns:repeat(4,1fr)}
+  .B nav a{justify-content:center;text-align:center;padding:4px;line-height:1.4}
+  .B .sci ul{grid-template-columns:1fr 1fr}
+  .C .three{grid-template-columns:1fr;gap:52px}
+  .B .wk article{grid-template-columns:1fr}
+  .B .marks{display:grid;grid-template-columns:repeat(7,1fr)}.B .marks li{min-width:0}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .tools .note{width:100%}.tools .in{gap:6px 8px;padding:8px 10px}
+  .seg button{padding:4px 9px;font-size:.8125rem}
+  .tools{position:static}
+  .A nav ul,.B nav ul{grid-template-columns:repeat(2,1fr)}
+  .C nav ul{display:grid;grid-template-columns:repeat(4,1fr);padding-top:8px}.C nav a{padding:4px 2px;justify-content:center;text-align:center;line-height:1.35;font-size:.9375rem}
+  .A .days,.B .marks{grid-template-columns:repeat(4,1fr)}.A .days{gap:6px}.A .days button{border-radius:9px;min-height:46px;font-size:.9375rem}.A .wk .panel{border-radius:14px;margin-top:8px;padding:16px 18px}
+  .C .who{padding-block:14px 34px}.C .wk,.C .late,.C .three{margin-top:56px}
+  .shelf8{flex-wrap:wrap;width:calc(100% - 24px);gap:0 3px}.shelf8 li{flex:1 1 calc(25% - 3px);min-width:0;border-bottom:16px solid var(--wood);margin-bottom:18px;box-shadow:3px 0 0 var(--wood),-3px 0 0 var(--wood),0 12px 14px -8px rgb(0 0 0/.45)}
+  .vol{height:236px;padding:52px 4px 46px}.vol b{font-size:1.125rem;line-height:1.5}.vol span{font-size:.8125rem}[lang=en] .vol b,[lang=id] .vol b{font-size:.875rem;overflow-wrap:anywhere}.board{display:none}
+  .gantt .hd span{font-size:.75rem}.gantt .bar{min-height:16px;padding:0}.gantt .bar>*{display:none}.gantt .cap{display:block;line-height:1.6;margin-bottom:7px;font-weight:500}.gantt .it{margin-top:20px}
+  .panel li{grid-template-columns:1fr}
+  .A nav a{min-height:48px}
+  .A .shelf{gap:10px}.A .bk{font-size:.9375rem;padding:10px;line-height:1.6}
+  .B .plate{padding:26px 20px 28px;margin-top:-20px}
+  .B .sci a{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="tools" role="region" aria-label="أدوات المعاينة" lang="ar" dir="rtl"><div class="in">
+  <span class="note">نموذج مقترح للعرض فقط، وليس الموقع الرسمي</span>
+  <div class="seg" data-k="d"><button data-v="a">أ. الامتداد</button><button data-v="b">ب. الروضة</button><button data-v="c">ج. خزانة العالِم</button></div>
+  <div class="seg" data-k="t"><button data-v="auto">حسب الجهاز</button><button data-v="light">فاتح</button><button data-v="dark">داكن</button></div>
+  <div class="seg" data-k="l"><button data-v="ar">العربية</button><button data-v="en" lang="en">English</button><button data-v="id" lang="id">Indonesia</button></div>
+  <a class="adm" href="admin.html" target="albadr-admin">صفحة الإدارة</a>
+</div></div>
+<div id="app"></div>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+
+<script src="data.js"></script>
+<script>
+const T={
+ ar:{off:'الموقع الرسمي للشيخ',name:'عبد الرزاق بن عبد المحسن البدر',nav:['الرئيسية','الدروس','المحاضرات','الخطب','الكتب','المقالات','البث المباشر','بريد الموقع'],
+  ph:'ابحث عن درس أو كتاب أو فائدة',none:'لا توجد نتيجة في عينة النموذج',latest:'جديد الدروس',last:'آخر درس',week:'الدروس الأسبوعية',say:'دروسه في المسجد النبوي، وكتبه وخطبه ومقالاته',nolesson:'لا يوجد درس في هذا اليوم',golive:'استمع للبث المباشر',serm:'خطب مختارة',close:'إغلاق',demo:'أضيف من صفحة الإدارة التجريبية',books:'من جديد الكتب',sci:'الدروس حسب العلم',fa:'فوائد مختصرة',lesson:'درس',series:'سلسلة',book:'كتاب',more:'تتمة الفائدة',
+  foot:'نموذج تصميم مقترح. العناوين والأعداد من الموقع الحالي al-badr.net.'},
+ en:{off:'Official website of Sheikh',name:'Abdulrazzaq bin Abdulmohsin Al-Badr',nav:['Home','Lessons','Lectures','Sermons','Books','Articles','Live','Contact'],
+  ph:'Search lessons, books and articles',none:'No match in this sample',latest:'Latest lessons',last:'Latest lesson',week:'Weekly lessons',say:'His lessons in the Prophet’s Mosque, his books, sermons and articles',nolesson:'No lesson on this day',golive:'Listen to the live stream',serm:'Selected sermons',close:'Close',demo:'Added from the demo admin page',books:'New books',sci:'Lessons by subject',fa:'Short benefits',lesson:'lessons',series:'series',book:'Book',more:'Read in full',
+  foot:'Proposed design sample. Titles and counts come from the current site, al-badr.net.'},
+ id:{off:'Situs resmi Syaikh',name:'Abdurrazzaq bin Abdul Muhsin Al-Badr',nav:['Beranda','Pelajaran','Ceramah','Khutbah','Buku','Artikel','Siaran langsung','Kontak'],
+  ph:'Cari pelajaran, buku, atau artikel',none:'Tidak ada hasil dalam contoh ini',latest:'Pelajaran terbaru',last:'Pelajaran terakhir',week:'Pelajaran pekanan',say:'Pelajarannya di Masjid Nabawi, buku, khutbah, dan artikelnya',nolesson:'Tidak ada pelajaran pada hari ini',golive:'Dengarkan siaran langsung',serm:'Khutbah pilihan',close:'Tutup',demo:'Ditambahkan dari halaman admin contoh',books:'Buku terbaru',sci:'Pelajaran menurut bidang',fa:'Faedah ringkas',lesson:'pelajaran',series:'seri',book:'Buku',more:'Baca selengkapnya',
+  foot:'Contoh usulan desain. Judul dan jumlah diambil dari situs saat ini, al-badr.net.'}
+};
+const SCI=[[{ar:'الحديث',en:'Hadith',id:'Hadis'},29,2254,11],[{ar:'العقيدة',en:'Creed',id:'Akidah'},128,2014,9],[{ar:'الآداب والأخلاق',en:'Manners and character',id:'Adab dan akhlak'},42,1038,72],[{ar:'التفسير وعلوم القرآن',en:'Tafsir and Quran sciences',id:'Tafsir dan ilmu Al-Qur’an'},20,981,14],[{ar:'الأذكار والأدعية',en:'Adhkar and duas',id:'Zikir dan doa'},10,410,238],[{ar:'الفقه وأصوله',en:'Fiqh and its principles',id:'Fikih dan usul fikih'},33,297,118],[{ar:'السيرة',en:'Prophetic biography',id:'Sirah'},5,156,240],[{ar:'دروس بالإندونيسية',en:'Lessons in Indonesian',id:'Pelajaran bahasa Indonesia'},25,1085,274]];
+const HADITH='قال صلى الله عليه وسلم: «مَنْ صَلَّى عَلَىَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا». رواه مسلم.';
+const AUDIO=S+'/download/esound/choroohat/ibanah-sugra/05.mp3';
+
+const st={d:'a',t:'auto',l:'ar'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('dirs')||'{}'))}catch(e){}
+if(!localStorage.getItem('dirs')){const n=(navigator.language||'ar').slice(0,2);st.l=T[n]?n:'ar'}
+const h=new URLSearchParams(location.hash.slice(1));for(const k of 'dtlo')if(h.get(k))st[k]=h.get(k); // o=1: عرض تصميم واحد بلا قائمة الاتجاهات
+const mq=matchMedia('(prefers-color-scheme: dark)');
+
+const ar=s=>`<span class="ar" lang="ar">${esc(s)}</span>`;
+let db=loadDB(),day=riyadhDay();
+const pub=(type,n=99)=>{const seen=new Set();return db.items.filter(i=>i.type===type&&i.status==='pub'&&(type!=='lesson'||!seen.has(i.t.ar)&&seen.add(i.t.ar))).slice(0,n)};
+const ttl=i=>i.t[st.l]&&st.l!=='ar'?`<span>${esc(i.t[st.l])}</span>`:ar(i.t.ar);
+const go=(i,inner,c='')=>i.url?`<a class="${c}" ${ext(S+i.url)}>${inner}</a>`:`<button class="${c}" data-open="${esc(i.id)}">${inner}</button>`;
+const rows=(type,n)=>`<ul class="rows">${pub(type,n).map(i=>`<li>${go(i,ttl(i)+(i.n?`<b>${esc(i.n)}</b>`:''))}</li>`).join('')}</ul>`;
+const plc=w=>st.l==='ar'?esc(w.place):esc(PLACE[w.place]?.[st.l]||w.place);
+const onDay=d=>db.week.filter(w=>w.days.includes(d)).sort((a,b)=>Object.keys(TIMES).indexOf(a.time)-Object.keys(TIMES).indexOf(b.time));
+const panel=()=>{const w=onDay(day);return (w.length?`<ul>${w.map(x=>`<li><strong>${TIMES[x.time][st.l]}</strong><span>${ar(x.t)}<span class="pl">${plc(x)}</span></span></li>`).join('')}</ul>`:`<p class="none">${L().nolesson}</p>`)+`<a class="golive" ${ext(S+'/streaming')}>${L().golive}</a>`};
+const daysBar=f=>`<div class="days">${DAYS[st.l].map((n,d)=>`<button data-day="${d}" aria-pressed="${d===day}" class="${d===riyadhDay()?'now':''}">${f?f(d):''}<span>${n}</span></button>`).join('')}</div>`;
+const weekSec=()=>`<section class="wk" id="live"><h2 class="t">${L().week}</h2>${daysBar()}<div class="panel" id="panel" aria-live="polite">${panel()}</div></section>`;
+const LEA=['--l1','--l2','--l4','--l3','--l2','--l1','--l3','--l4'],HT=[372,350,362,340,356,344,330,352];
+const shelf8=()=>`<ul class="shelf8" id="shelf">${SCI.map((x,i)=>`<li style="--w:${Math.sqrt(x[2]).toFixed(1)}">${lnk('/category/'+x[3],`<b>${x[0][st.l]}</b><span>${x[2]} ${L().lesson}</span>`,'vol').replace('<a ',`<a style="--lea:var(${LEA[i]});--h:${HT[i]}px" `)}</li>`).join('')}</ul><div class="board"></div>`;
+const runs=ds=>[...ds].sort((a,b)=>a-b).reduce((a,d)=>{const l=a[a.length-1];l&&l[1]===d-1?l[1]=d:a.push([d,d]);return a},[]);
+const gantt=()=>`<div class="gantt"><div class="hd">${DAYS[st.l].map((n,d)=>`<span class="${d===riyadhDay()?'now':''}">${n}</span>`).join('')}</div>${db.week.map(w=>{const tx=`<span>${ar(w.t)}</span><small>${TIMES[w.time][st.l]}، ${plc(w)}</small>`;return `<div class="it"><div class="cap">${tx.replace('</span><small>','</span><br><small>')}</div><div class="ln">${runs(w.days).map(([a,b])=>`<div class="bar" style="grid-column:${a+1}/${b+2}">${tx}</div>`).join('')}</div></div>`}).join('')||`<p>${L().nolesson}</p>`}</div>`;
+const L=()=>T[st.l];
+const NAVTO=['#top','#lessons',S+'/sub/220',S+'/sub/20','#books',S+'/muqolats/5','#live',S+'/contact'];
+const ext=u=>u[0]==='#'?`href="${u}"`:`href="${u}" target="_blank" rel="noopener"`;
+const nav=()=>`<nav aria-label="${L().nav[0]}"><ul>${L().nav.map((x,i)=>`<li><a ${ext(NAVTO[i])}${i?'':' aria-current="page"'}>${x}</a></li>`).join('')}</ul></nav>`;
+const search=()=>`<div class="search" role="search"><input type="search" id="q" autocomplete="off" aria-label="${L().ph}" placeholder="${L().ph}"><div class="res" id="res" aria-live="polite"></div></div>`;
+const lnk=(p,inner,c='')=>`<a class="${c}" ${ext(S+p)}>${inner}</a>`;
+
+function scene(){ // رواق بعقود مخططة وكرسي الدرس
+  const W=1600,H=540,n=5,step=W/n,floor=452,spring=232; let s='';
+  const arc=(cx,r,a)=>[cx+r*Math.cos(a),spring-r*Math.sin(a)].map(v=>v.toFixed(1)).join(' ');
+  for(let i=0;i<n;i++){const cx=step*(i+.5),r1=112,r2=152,k=17;
+    for(let j=0;j<k;j++){const a=Math.PI*j/k,b=Math.PI*(j+1)/k;
+      s+=`<path d="M${arc(cx,r2,a)}A${r2} ${r2} 0 0 0 ${arc(cx,r2,b)}L${arc(cx,r1,b)}A${r1} ${r1} 0 0 1 ${arc(cx,r1,a)}z" fill="var(${j%2?'--st2':'--st1'})"/>`}}
+  for(let i=0;i<=n;i++){const x=step*i;s+=`<rect x="${x-22}" y="${spring+24}" width="44" height="${floor-spring-24}" fill="var(--col)"/><path d="M${x-48} ${spring}h96l-20 26h-56z" fill="var(--st1)"/><rect x="${x-32}" y="${floor-16}" width="64" height="16" fill="var(--st1)"/>`}
+  const c=W/2;
+  return `<svg class="scene" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${st.l==='ar'?'رسم لرواق مسجد وفيه كرسي الدرس':'Mosque arcade with an empty teaching chair'}">
+  ${s}<rect y="${floor}" width="${W}" height="${H-floor}" fill="var(--floor)"/>
+  <g>
+   <path d="M${c-58} 394V290q0-14 14-18l44-16 44 16q14 4 14 18v104z" fill="var(--kursi)"/>
+   <path d="M${c-44} 372v-76q0-8 8-11l36-13 36 13q8 3 8 11v76z" fill="var(--k2)"/>
+   <path d="M${c} 290l10 10h14v14l10 10-10 10v14h-14l-10 10-10-10h-14v-14l-10-10 10-10v-14h14z" fill="none" stroke="var(--kursi)" stroke-width="4"/><circle cx="${c}" cy="324" r="9" fill="var(--kursi)"/>
+   <rect x="${c-54}" y="368" width="108" height="17" rx="6" fill="var(--cush)"/>
+   <path d="M${c-76} 344h22v10h-7v31h122v-31h-7v-10h22v10h-5v62h-142v-62h-5z" fill="var(--kursi)"/>
+   <rect x="${c-56}" y="394" width="112" height="16" fill="var(--k2)"/>
+   <rect x="${c-88}" y="416" width="176" height="20" fill="var(--k2)"/><rect x="${c-88}" y="432" width="176" height="4" fill="var(--kursi)"/>
+   <rect x="${c-112}" y="436" width="224" height="20" fill="var(--k2)"/><rect x="${c-112}" y="452" width="224" height="5" fill="var(--kursi)"/>
+  </g></svg>`}
+
+const R={
+a:()=>{const t=L();return `<div class="A"><header id="top"><div class="wrap top"><div><p class="off">${t.off}</p><h1>${t.name}</h1><p class="hadith">${ar(HADITH)}</p></div>
+ <div class="now"><p class="k">${t.last}</p><h2>${ar('شرح الإبانة الصغرى لابن بطَّة رحمه الله 5')}</h2><audio controls preload="none" src="${AUDIO}"></audio></div></div><div class="wrap">${nav()}</div></header>
+ <main class="wrap">${search()}${weekSec()}<div class="grid"><section id="lessons"><h2 class="t">${t.latest}</h2>${rows('lesson',6)}</section>
+ <div class="side"><section id="fawaid"><h2 class="t">${t.fa}</h2>${rows('article',4)}</section></div></div>
+ <section class="books" id="books"><h2 class="t">${t.books}</h2><ul class="shelf">${pub('book',5).map(b=>`<li>${go(b,b.img?`<img src="${esc(b.img)}" alt="">${ttl(b)}`:ttl(b),'bk')}</li>`).join('')}</ul></section>
+ <section class="serm"><h2 class="t">${t.serm}</h2>${rows('sermon',5)}</section><p class="foot">${t.foot}</p></main></div>`.replaceAll('، ',st.l==='ar'?'، ':', ')},
+b:()=>{const t=L();return `<div class="B"><header id="top"><div class="wrap bar"><a class="brand" href="#top">${mark('currentColor')}<span>${st.l==='ar'?'البدر':'Al-Badr'}</span></a>${nav()}</div></header>
+ <div class="hero">${scene()}</div><main class="wrap"><div class="plate"><div><p class="off">${t.off}</p><h1>${t.name}</h1></div>${search()}</div>
+ <section class="wk" id="live"><h2>${t.week}</h2>${db.week.map(w=>`<article><div><h3>${ar(w.t)}</h3><p><strong>${TIMES[w.time][st.l]}</strong> ${plc(w)}</p></div><ul class="marks">${DAYS[st.l].map((n,d)=>`<li class="${w.days.includes(d)?'on':''}${d===riyadhDay()?' now':''}">${n}</li>`).join('')}</ul></article>`).join('')||`<p>${t.nolesson}</p>`}<a class="golive" ${ext(S+'/streaming')}>${t.golive}</a></section>
+ <section class="sci"><h2>${t.sci}</h2><ul>${SCI.map(x=>`<li>${lnk('/category/'+x[3],`<b>${x[0][st.l]}</b><span>${x[1]} ${t.series}، ${x[2]} ${t.lesson}</span>`)}</li>`).join('')}</ul></section>
+ <div class="two"><section id="lessons"><h2>${t.latest}</h2>${rows('lesson',6)}</section><section><h2>${t.serm}</h2>${rows('sermon',5)}</section></div>
+ <div class="two"><section id="fawaid"><h2>${t.fa}</h2>${rows('article',5)}</section><section id="books"><h2>${t.books}</h2>${rows('book',5)}</section></div>
+ <p class="foot">${t.foot}</p></main></div>`.replaceAll('، ',st.l==='ar'?'، ':', ')},
+c:()=>{const t=L();return `<div class="C"><header id="top"><div class="wrap">${nav()}<div class="who"><p class="off">${t.off}</p><h1>${t.name}</h1><p class="say">${t.say}</p>${search()}</div></div>${shelf8()}</header>
+ <main class="wrap"><section class="wk" id="live"><h2>${t.week}</h2>${gantt()}<a class="golive" ${ext(S+'/streaming')}>${t.golive}</a></section><section class="late" id="lessons"><h2>${t.latest}</h2>${rows('lesson',6)}</section>
+ <div class="three"><section id="fawaid"><h2>${t.fa}</h2>${rows('article',4)}</section><section><h2>${t.serm}</h2>${rows('sermon',4)}</section><section id="books"><h2>${t.books}</h2>${rows('book',4)}</section></div><p class="foot">${t.foot}</p></main></div>`.replaceAll('، ',st.l==='ar'?'، ':', ')}
+};
+// تطبيع عربي: الهمزات والتشكيل والتاء المربوطة لا تعيق البحث
+const norm=s=>s.normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
+function wire(){const q=document.getElementById('q'),r=document.getElementById('res'),t=L();
+ const kind={lesson:i=>i.n?i.n+' '+t.lesson:t.lesson,sermon:()=>t.nav[3],article:()=>t.nav[5],book:()=>t.book};
+ const all=pub('lesson').concat(SERIES.slice(6).filter(x=>!pub('lesson').some(i=>i.t.ar===x[0])).map(x=>({type:'lesson',t:{ar:x[0]},n:x[1],url:x[2]})),pub('sermon'),pub('article'),pub('book'));
+ q.oninput=()=>{const w=norm(q.value).split(/\s+/).filter(Boolean);if(!w.length){r.innerHTML='';return}
+  const f=all.filter(x=>w.every(k=>norm(Object.values(x.t).join(' ')).includes(k))).slice(0,7);
+  r.innerHTML=f.length?f.map(x=>go(x,`${ttl(x)}<span>${esc(kind[x.type](x))}</span>`)).join(''):`<p>${t.none}</p>`};
+ q.onkeydown=e=>{if(e.key==='Escape'){q.value='';r.innerHTML=''}}}
+const girih=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#d9ae62" stroke-width="1.2"><path d="M50 18 59 28 73 27 72 41 82 50 72 59 73 73 59 72 50 82 41 72 27 73 28 59 18 50 28 41 27 27 41 28zM50 0V18M50 82V100M0 50H18M82 50H100M0 0 27 27M100 0 73 27M0 100 27 73M100 100 73 73M50 0 27 27M50 0 73 27M0 50 27 27M0 50 27 73M100 50 73 27M100 50 73 73M50 100 27 73M50 100 73 73"/></svg>')}")`;
+function paint(){document.querySelector('[data-k=d]').hidden=st.o==='1';const e=document.documentElement;e.dataset.d=st.d;e.dataset.theme=st.t==='auto'?(mq.matches?'dark':'light'):st.t;e.lang=st.l;e.dir=st.l==='ar'?'rtl':'ltr';e.style.setProperty('--girih',girih);
+ document.getElementById('app').innerHTML=R[st.d]();wire();
+ document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st[s.dataset.k]===b.dataset.v)));
+ document.getElementById('fav').href='data:image/svg+xml,'+encodeURIComponent(mark({a:'#c08f3d',b:'#12866a',c:'#8a2432'}[st.d]));
+ try{localStorage.setItem('dirs',JSON.stringify(st))}catch(e){}}
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[s.dataset.k]=b.dataset.v;paint();if(s.dataset.k==='d')scrollTo(0,0)});
+document.getElementById('app').onclick=e=>{const d=e.target.closest('[data-day]'),o=e.target.closest('[data-open]');
+ if(d){day=+d.dataset.day;document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.day===day));document.getElementById('panel').innerHTML=panel()}
+ if(o){const i=db.items.find(x=>x.id===o.dataset.open),g=document.getElementById('dlg');if(!i)return;const bd=(i.body&&(i.body[st.l]||i.body.ar))||'';
+  g.innerHTML=`<h2 id="dlgt">${ttl(i)}${i.n?' '+esc(i.n):''}</h2><p class="m">${L().demo}</p>${i.img?`<img src="${esc(i.img)}" alt="">`:''}<p class="bd" dir="auto">${esc(bd)}</p>${i.file?`<p class="m" dir="auto">${esc(i.file)}</p>`:''}<button>${L().close}</button>`;g.querySelector('button').onclick=()=>g.close();g.showModal()}};
+addEventListener('storage',e=>{if(e.key===DB_KEY){db=loadDB();paint()}});
+mq.onchange=()=>st.t==='auto'&&paint();
+paint();
+</script>
+</body>
+</html>
