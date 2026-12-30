@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>تصميم مقترح لموقع الشيخ عبد الرزاق البدر (نموذج غير رسمي)</title>
-<meta name="description" content="نموذج مقترح للعرض فقط، وليس الموقع الرسمي.">
-<meta property="og:title" content="تصميم مقترح لموقع الشيخ عبد الرزاق البدر">
-<meta property="og:description" content="نموذج للعرض فقط، وليس الموقع الرسمي.">
+<title>تصاميم مقترحة لموقع الشيخ عبد الرزاق البدر (نماذج غير رسمية)</title>
+<meta name="description" content="تصاميم مقترحة للعرض فقط، وليست الموقع الرسمي.">
+<meta property="og:title" content="تصاميم مقترحة لموقع الشيخ عبد الرزاق البدر">
+<meta property="og:description" content="ستة نماذج للعرض فقط، وليست الموقع الرسمي.">
 <link rel="icon" id="fav" type="image/svg+xml" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@400;500;600;700&family=Alexandria:wght@300;400;500;600&family=Gulzar&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@400;500;600;700&family=Alexandria:wght@300;400;500;600&family=Gulzar&family=Katibeh&family=Rakkas&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -26,17 +26,29 @@ button,input{font:inherit;color:inherit}
 .ar{direction:rtl;unicode-bidi:isolate;font-family:var(--read)}
 section{scroll-margin-top:80px}
 
-/* ───────── أدوات المعاينة: ليست جزءًا من التصميم ───────── */
-.tools{position:sticky;top:0;z-index:50;background:#111;color:#eee;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.875rem;line-height:1.4}
-.tools .in{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:8px 16px}
-.tools .note{margin-inline-end:auto;color:#bbb}
-.seg[hidden]{display:none!important}
-.seg{display:flex;border:1px solid #555;border-radius:6px;overflow:hidden}
-.seg button{background:none;border:0;min-height:36px;padding:4px 12px;cursor:pointer;color:#ddd;white-space:nowrap}
-.seg button+button{border-inline-start:1px solid #555}
-.seg button[aria-pressed=true]{background:#eee;color:#111;font-weight:600}
-.tools .adm{display:flex;align-items:center;min-height:38px;padding:4px 14px;border-radius:6px;background:#d9ae62;color:#111;font-weight:600}
-.tools :focus-visible{outline-color:#fff;outline-offset:-3px}
+/* ───────── شريط عرض النماذج: ليس جزءًا من التصميم ───────── */
+.show,.picks{background:#15181c;color:#eef0f2;font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.5}
+.show .in{display:flex;align-items:center;gap:12px 24px;width:min(1240px,100% - 40px);margin-inline:auto;padding-block:12px}
+.show h2{font-size:1.1875rem;font-weight:600;margin-inline-end:auto}
+.show h2 span{display:block;font-size:.9375rem;font-weight:400;color:#b3bac2}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.optb{display:none}
+.seg{display:flex;background:#262b31;border-radius:8px;padding:3px}
+.seg button{background:none;border:0;border-radius:6px;min-height:36px;padding:3px 12px;font-size:.9375rem;cursor:pointer;color:#d5dade;white-space:nowrap}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed=true]{background:#eef0f2;color:#15181c;font-weight:600}
+.show .adm,.optb{min-height:42px;padding:4px 16px;border-radius:8px;border:1px solid #5c656e;background:none;color:#eef0f2;font-size:.9375rem;cursor:pointer}
+.show .adm{display:flex;align-items:center}.show .adm:hover{background:#262b31}
+.picks{position:sticky;top:0;z-index:50;border-top:1px solid #2b3138}
+.picks[hidden]{display:none}
+.picks div{display:grid;grid-template-columns:repeat(6,1fr);width:min(1240px,100% - 40px);margin-inline:auto}
+.picks button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:4px 6px;border:0;background:none;color:#d5dade;font-size:1.0625rem;cursor:pointer;line-height:1.35}
+.picks button b{font-weight:500;color:#98a1aa}
+.picks button:hover{background:#262b31}
+.picks button[aria-pressed=true]{background:#eef0f2;color:#15181c;font-weight:600}
+.picks button[aria-pressed=true] b{color:#15181c;font-weight:600}
+.show :focus-visible,.picks :focus-visible{outline-color:#fff;outline-offset:-3px}
+.picks [aria-pressed=true]:focus-visible{outline-color:#15181c}
 
 /* ───────── ألوان وخطوط كل اتجاه ───────── */
 [data-d=a]{--display:"Aref Ruqaa",serif;--text:"IBM Plex Sans Arabic",sans-serif;--read:"IBM Plex Sans Arabic",sans-serif;
@@ -51,6 +63,16 @@ section{scroll-margin-top:80px}
 [data-d=c]{--display:"Gulzar",serif;--text:"Alexandria",sans-serif;--read:"Alexandria",sans-serif;--gold:#e3c274;--l1:#641824;--l2:#17344f;--l3:#1f4a3a;--l4:#4d2f1d;--wood:#4b2f1f;--wood2:#6b4630}
 [data-d=c][data-theme=light]{--bg:#f6f6f5;--wall:#e4e6e7;--card:#fff;--ink:#211a17;--mute:#5f5752;--line:#d4d1ce;--accent:#6d1a26;--onacc:#fff}
 [data-d=c][data-theme=dark]{--bg:#120e0d;--wall:#211916;--card:#1e1715;--ink:#f1ebe5;--mute:#b8aaa0;--line:#3b2f2a;--accent:#e3c274;--onacc:#211a17}
+
+[data-d=d]{--display:"Katibeh",serif;--text:"IBM Plex Sans Arabic",sans-serif;--read:"IBM Plex Sans Arabic",sans-serif;--r:30px}
+[data-d=d][data-theme=light]{--bg:#f7f5f0;--card:#fffefb;--ink:#1b3140;--mute:#40555f;--line:#d2d6d3;--accent:#74520f;--pick:#1f4a5f;--onpick:#fff;--chip:#eceeea}
+[data-d=d][data-theme=dark]{--bg:#0e1d29;--card:#0c1a25;--ink:#eef0ea;--mute:#b3c1c8;--line:#2b4352;--accent:#e2bb6f;--pick:#e2bb6f;--onpick:#1c1609;--chip:#1a2f3d}
+[data-d=e]{--display:"Amiri",serif;--text:"IBM Plex Sans Arabic",sans-serif;--read:"IBM Plex Sans Arabic",sans-serif;--r:10px}
+[data-d=e][data-theme=light]{--bg:#fbfcfa;--card:#fff;--ink:#0d2b26;--mute:#456159;--line:#cbd8d2;--accent:#7d5400;--big:#0c4a40;--pick:#0c4a40;--onpick:#fff;--chip:#eaf0ec}
+[data-d=e][data-theme=dark]{--bg:#081d1a;--card:#0d2824;--ink:#e8f1ed;--mute:#a3beb5;--line:#1f433c;--accent:#f0c65b;--big:#a9dccb;--pick:#f0c65b;--onpick:#0d2b26;--chip:#14352f}
+[data-d=f]{--display:"Rakkas",serif;--text:"IBM Plex Sans Arabic",sans-serif;--read:"IBM Plex Sans Arabic",sans-serif;--r:10px}
+[data-d=f][data-theme=light]{--bg:#fafaf8;--card:#fff;--ink:#2a1d1b;--mute:#5f5355;--line:#d9dbd8;--accent:#7c2f22;--pick:#26402f;--onpick:#fff;--chip:#eceeec;--sky:linear-gradient(#c2d5de,#e9eeee 62%,#f5e6dc)}
+[data-d=f][data-theme=dark]{--bg:#1a1417;--card:#241b1f;--ink:#f3ebe6;--mute:#c0aeac;--line:#40323a;--accent:#f0c1a8;--pick:#f0c1a8;--onpick:#2a1512;--chip:#2d2327;--sky:linear-gradient(#171c2b,#54415a 60%,#b06a58)}
 
 /* ───────── مشترك ───────── */
 .search{position:relative}
@@ -160,6 +182,81 @@ section{scroll-margin-top:80px}
 .C .late :is(a,button){font-size:1.125rem;padding-block:17px}
 .C .three{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:72px}
 
+/* ═════════ 4 و5 و6: ظلال الحرم، البلاغ، طيبة ═════════ */
+.N #hero6{position:relative;isolation:isolate}
+.N #scn{position:absolute;z-index:-1;inset-inline:0;top:0;width:100%;display:block}
+.N nav ul{display:flex;justify-content:center;flex-wrap:wrap}
+.N nav a{display:flex;align-items:center;min-height:46px;padding:4px 16px;font-size:1.0625rem}
+.N nav a:hover,.N nav a[aria-current]{color:var(--accent)}.N nav a[aria-current]{font-weight:600}
+.mb{display:none;min-height:46px;padding:4px 18px;border:1px solid currentColor;border-radius:9px;background:none;cursor:pointer;font-weight:500}
+.N .off{color:var(--accent);font-weight:500}
+.N .ic{display:none;width:38px;height:38px;color:var(--accent)}.N .ic svg{width:100%;height:100%;display:block}
+.N h1{font-family:var(--display);font-weight:400}
+[lang=en] .N h1,[lang=id] .N h1{font-family:"Amiri",serif;font-weight:700;line-height:1.25}
+.N h2{font-size:1.5rem;font-weight:600;line-height:1.6;color:var(--accent)}
+.N .days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.N .days button{min-height:50px;padding:4px;border:0;border-radius:8px;background:var(--chip);cursor:pointer;line-height:1.35}
+.N .days button:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.N .days [aria-pressed=true]{background:var(--pick);color:var(--onpick);font-weight:600}
+.N .days .now::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:3px auto 0}
+.N .panel{margin-top:10px}
+.N .duo{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px}
+.N .subj ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0 36px;margin-top:8px}
+.N .subj a{display:block;padding:13px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.N .subj a:hover{color:var(--accent)}.N .subj span{display:block;color:var(--mute);font-size:1rem}
+.N :is(.subj,.sm){margin-top:64px}.N .foot{margin-top:28px}
+.F .n1{white-space:nowrap}
+/* 4 */
+.D .bar{background:var(--card)}
+.D #hero6{display:grid;grid-template-columns:25% 50% 25%;padding-bottom:206px}
+.D .who{grid-column:2;grid-row:1;text-align:center;padding:138px 34px 0}
+.D h1{font-size:clamp(3.6rem,6.9vw,6.3rem);line-height:1.14;margin-block:8px 20px}
+[lang=en] .D h1,[lang=id] .D h1{font-size:clamp(2.3rem,4vw,3.7rem);margin-block:12px 16px}
+.D .say{color:var(--mute);margin-bottom:26px}
+.D .search{max-width:540px;margin-inline:auto;text-align:start}
+.D .bay{grid-row:1;padding-top:262px;font-size:1.0625rem}
+.D .bay h2{font-size:1.25rem}
+.D .bay.r{grid-column:1;padding-inline:max(24px,calc(50vw - 640px)) 40px}
+.D .bay.l{grid-column:3;padding-inline:40px max(24px,calc(50vw - 640px))}
+.D .bay a,.D .bay .rows button{display:block;padding:7px 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent);line-height:1.6}
+.D .bay a:hover{color:var(--accent)}
+.D .bay .rows li{border:0}.D .bay .rows b{display:none}
+.D .bay .rows .ar,.D .bay .rows a>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.D .wk{position:relative;margin-top:-140px;background:var(--card);border-radius:14px;padding:24px 32px 20px;box-shadow:0 14px 34px rgb(12 26 37/.16)}
+[data-theme=dark] .D .wk{box-shadow:inset 0 0 0 1px var(--line)}
+.D .wk h2{margin-bottom:10px}
+.D .low{display:none}
+/* 5 */
+.E header{color:#fff}
+.E .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px}
+.E .brand{line-height:1.55}.E .brand small{display:block;font-size:1rem;color:#f0c65b}
+.E h1{font:600 1.5rem/1.5 var(--text)!important}
+.E nav a{padding-inline:11px;color:#dcebe5}.E nav a:hover,.E nav a[aria-current]{color:#f0c65b}
+.E .say{text-align:center;padding:36px 16px 54px}
+.E #focal{font-family:"Amiri",serif;font-size:clamp(3rem,8vw,7rem);line-height:1.95;white-space:nowrap}
+.E .tr{font:400 1.5rem/1.5 "Amiri",serif;color:#eaf4f0}.E .src{color:#b9d3ca;margin-top:6px}
+.E .lg{display:flex;justify-content:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+.E .lg button{min-height:46px;padding:4px 24px;border-radius:24px;border:1px solid #6fa797;background:#0b3b35;color:#eaf4f0;cursor:pointer;font-weight:500}
+.E .lg button:hover{border-color:#f0c65b}.E .lg [aria-pressed=true]{background:#f0c65b;border-color:#f0c65b;color:#0d2b26}
+.E main{padding-top:36px}
+.E .search{max-width:640px;margin-inline:auto}
+.E .verbs{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:36px}
+.E .verbs>section{min-width:0}
+.E .verbs h2{font:700 4.4rem/1.6 "Amiri",serif;color:var(--big)}
+[lang=en] .E .verbs h2,[lang=id] .E .verbs h2{font-size:3rem;line-height:1.4}
+.E .verbs h2+p{color:var(--mute);margin-bottom:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.E .verbs .days{grid-template-columns:repeat(4,1fr);margin-top:20px}
+.E .panel li{grid-template-columns:1fr}
+/* 6 */
+.F #hero6{background:var(--sky);padding:14px 0 316px;overflow:hidden}
+.F #scn{top:auto;bottom:0;overflow:visible}
+.F .who{text-align:center;padding-top:18px}
+.F h1{font-size:clamp(3rem,6.7vw,6rem);line-height:1.5;margin-top:14px}
+[lang=en] .F h1,[lang=id] .F h1{font-size:clamp(2.2rem,4.6vw,4rem);margin-block:12px 6px}
+.F .search{max-width:580px;margin:18px auto 0;text-align:start;z-index:2}
+.F main>.duo:first-child{margin-top:40px;grid-template-columns:1.25fr 1fr}
+.F .duo .wk h2{margin-bottom:12px}
+
 /* ───────── الدروس الأسبوعية والقوائم ───────── */
 .rows li{border-bottom:1px solid var(--line)}
 .rows a,.rows button{display:flex;justify-content:space-between;gap:20px;width:100%;padding:14px 0;line-height:1.75;background:none;border:0;text-align:start;cursor:pointer;font-weight:inherit}
@@ -194,6 +291,7 @@ dialog .bd{white-space:pre-line}
 dialog button{margin-top:22px;min-height:46px;padding:6px 26px;border-radius:8px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}
 
 /* ───────── الشاشات الصغيرة ───────── */
+@media(min-width:941px) and (max-width:1240px){.E .bar{flex-direction:column;gap:4px;text-align:center}}
 @media(max-width:940px){
   .A .top,.A .grid,.B .plate,.B .two{grid-template-columns:1fr;gap:32px}
   .A .top{padding-block:36px 28px}
@@ -207,14 +305,29 @@ dialog button{margin-top:22px;min-height:46px;padding:6px 26px;border-radius:8px
   .B nav a{justify-content:center;text-align:center;padding:4px;line-height:1.4}
   .B .sci ul{grid-template-columns:1fr 1fr}
   .C .three{grid-template-columns:1fr;gap:52px}
+  .N .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+  .mb{display:block}.N nav{display:none;width:100%}.N nav.open{display:block}
+  .N nav ul{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.N nav a{padding:6px 2px;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+  .N .duo,.F main>.duo:first-child{grid-template-columns:1fr;gap:48px;margin-top:52px}.F main>.duo:first-child{margin-top:30px}
+  .N .subj ul{grid-template-columns:1fr 1fr;gap:0 24px}
+  .N .ic{display:block}
+  .D #hero6{display:block;padding:0 0 76px}.D .who{padding:122px 24px 0}.D h1{font-size:clamp(3.1rem,14.6vw,6rem)}
+  .D .wk{margin-top:-34px}.D .bay{display:none}.D .low{display:block}.D .low>section{margin-top:52px}.F .n1{white-space:normal}
+  .N .bar .bar{padding-block:0}.E .bar .bar{display:contents}.E .ic{display:none!important}.E h1{font-size:1.1875rem!important}.E .brand{flex:1;min-width:0}
+  .E .verbs{grid-template-columns:1fr;gap:44px}.E .verbs h2{font-size:3.6rem}.E .say{padding-top:12px}
+  .F #hero6{padding-bottom:216px}.F h1{font-size:clamp(2.9rem,13.4vw,5.6rem);line-height:1.42}.F .search{margin-top:22px}
+  .show .in{flex-wrap:wrap}.optb{display:block}.opts{display:none;width:100%}.opts.open{display:flex}
+  .picks button{font-size:1rem;flex-wrap:wrap;gap:6px}
   .B .wk article{grid-template-columns:1fr}
   .B .marks{display:grid;grid-template-columns:repeat(7,1fr)}.B .marks li{min-width:0}
 }
 @media(max-width:560px){
   .wrap{width:calc(100% - 32px)}
-  .tools .note{width:100%}.tools .in{gap:6px 8px;padding:8px 10px}
-  .seg button{padding:4px 9px;font-size:.8125rem}
-  .tools{position:static}
+  .show .in{width:calc(100% - 32px);padding-block:10px}.show h2{font-size:1.0625rem}.show h2 span{font-size:.875rem}
+  .picks{position:static}.picks div{grid-template-columns:repeat(3,1fr);width:100%}
+  .picks button{min-height:46px;flex-wrap:nowrap}
+  .N .days{grid-template-columns:repeat(4,1fr)}.D .wk{padding:18px 18px 14px}
+  .E #focal{white-space:normal;font-size:3.5rem;line-height:1.9}.E .lg{gap:9px;margin-top:24px}.E .lg button{padding-inline:18px}.E .say{padding-bottom:38px}
   .A nav ul,.B nav ul{grid-template-columns:repeat(2,1fr)}
   .C nav ul{display:grid;grid-template-columns:repeat(4,1fr);padding-top:8px}.C nav a{padding:4px 2px;justify-content:center;text-align:center;line-height:1.35;font-size:.9375rem}
   .A .days,.B .marks{grid-template-columns:repeat(4,1fr)}.A .days{gap:6px}.A .days button{border-radius:9px;min-height:46px;font-size:.9375rem}.A .wk .panel{border-radius:14px;margin-top:8px;padding:16px 18px}
@@ -232,27 +345,30 @@ dialog button{margin-top:22px;min-height:46px;padding:6px 26px;border-radius:8px
 </style>
 </head>
 <body>
-<div class="tools" role="region" aria-label="أدوات المعاينة" lang="ar" dir="rtl"><div class="in">
-  <span class="note">نموذج مقترح للعرض فقط، وليس الموقع الرسمي</span>
-  <div class="seg" data-k="d"><button data-v="a">أ. الامتداد</button><button data-v="b">ب. الروضة</button><button data-v="c">ج. خزانة العالِم</button></div>
-  <div class="seg" data-k="t"><button data-v="auto">حسب الجهاز</button><button data-v="light">فاتح</button><button data-v="dark">داكن</button></div>
+<div class="show" role="region" aria-label="عرض النماذج" lang="ar" dir="rtl"><div class="in">
+  <h2>تصاميم مقترحة لموقع الشيخ<span>للعرض فقط، وليست الموقع الرسمي</span></h2>
+  <button class="optb" aria-expanded="false" aria-controls="opts">خيارات العرض</button>
+  <div class="opts" id="opts">
   <div class="seg" data-k="l"><button data-v="ar">العربية</button><button data-v="en" lang="en">English</button><button data-v="id" lang="id">Indonesia</button></div>
-  <a class="adm" href="admin.html" target="albadr-admin">صفحة الإدارة</a>
+  <div class="seg" data-k="t"><button data-v="auto">حسب الجهاز</button><button data-v="light">فاتح</button><button data-v="dark">داكن</button></div>
+  <a class="adm" href="admin.html" target="albadr-admin">صفحة الإدارة</a></div>
 </div></div>
+<div class="picks" role="region" aria-label="اختيار التصميم" lang="ar" dir="rtl"><div data-k="d"><button data-v="a"><b>1</b>الامتداد</button><button data-v="b"><b>2</b>الروضة</button><button data-v="c"><b>3</b>خزانة العالِم</button><button data-v="d"><b>4</b>ظلال الحرم</button><button data-v="e"><b>5</b>البلاغ</button><button data-v="f"><b>6</b>طيبة</button></div></div>
 <div id="app"></div>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
 
 <script src="data.js"></script>
+<script src="scenes.js"></script>
 <script>
 const T={
  ar:{off:'الموقع الرسمي للشيخ',name:'عبد الرزاق بن عبد المحسن البدر',nav:['الرئيسية','الدروس','المحاضرات','الخطب','الكتب','المقالات','البث المباشر','بريد الموقع'],
-  ph:'ابحث عن درس أو كتاب أو فائدة',none:'لا توجد نتيجة في عينة النموذج',latest:'جديد الدروس',last:'آخر درس',week:'الدروس الأسبوعية',say:'دروسه في المسجد النبوي، وكتبه وخطبه ومقالاته',nolesson:'لا يوجد درس في هذا اليوم',golive:'استمع للبث المباشر',serm:'خطب مختارة',close:'إغلاق',demo:'أضيف من صفحة الإدارة التجريبية',books:'من جديد الكتب',sci:'الدروس حسب العلم',fa:'فوائد مختصرة',lesson:'درس',series:'سلسلة',book:'كتاب',more:'تتمة الفائدة',
-  foot:'نموذج تصميم مقترح. العناوين والأعداد من الموقع الحالي al-badr.net.'},
+  ph:'ابحث عن درس أو كتاب أو فائدة',none:'لا توجد نتيجة في عينة النموذج',latest:'جديد الدروس',last:'آخر درس',week:'الدروس الأسبوعية',say:'دروسه في المسجد النبوي، وكتبه وخطبه ومقالاته',nolesson:'لا يوجد درس في هذا اليوم',golive:'استمع للبث المباشر',serm:'خطب مختارة',close:'إغلاق',demo:'أضيف من صفحة الإدارة التجريبية',books:'من جديد الكتب',sci:'الدروس حسب العلم',fa:'فوائد مختصرة',lesson:'درس',series:'سلسلة',book:'كتاب',more:'تتمة الفائدة',menu:'القائمة',cats:'أقسام الدروس',vb:[['استمع','8235 درسًا في 292 سلسلة'],['اقرأ','كتب ومقالات'],['احضر','الدروس الأسبوعية في المسجد النبوي']],src:'قال رسول الله ﷺ. رواه البخاري',
+  foot:'نموذج ضمن تصاميم مقترحة. العناوين والأعداد من الموقع الحالي al-badr.net.'},
  en:{off:'Official website of Sheikh',name:'Abdulrazzaq bin Abdulmohsin Al-Badr',nav:['Home','Lessons','Lectures','Sermons','Books','Articles','Live','Contact'],
-  ph:'Search lessons, books and articles',none:'No match in this sample',latest:'Latest lessons',last:'Latest lesson',week:'Weekly lessons',say:'His lessons in the Prophet’s Mosque, his books, sermons and articles',nolesson:'No lesson on this day',golive:'Listen to the live stream',serm:'Selected sermons',close:'Close',demo:'Added from the demo admin page',books:'New books',sci:'Lessons by subject',fa:'Short benefits',lesson:'lessons',series:'series',book:'Book',more:'Read in full',
+  ph:'Search lessons, books and articles',none:'No match in this sample',latest:'Latest lessons',last:'Latest lesson',week:'Weekly lessons',say:'His lessons in the Prophet’s Mosque, his books, sermons and articles',nolesson:'No lesson on this day',golive:'Listen to the live stream',serm:'Selected sermons',close:'Close',demo:'Added from the demo admin page',books:'New books',sci:'Lessons by subject',fa:'Short benefits',lesson:'lessons',series:'series',book:'Book',more:'Read in full',menu:'Menu',cats:'Subjects',vb:[['Listen','8235 lessons in 292 series'],['Read','Books and articles'],['Attend','Weekly lessons in the Prophet’s Mosque']],tr:'“Convey from me, even if it is one verse.”',src:'The Messenger of Allah ﷺ. Narrated by al-Bukhari',
   foot:'Proposed design sample. Titles and counts come from the current site, al-badr.net.'},
  id:{off:'Situs resmi Syaikh',name:'Abdurrazzaq bin Abdul Muhsin Al-Badr',nav:['Beranda','Pelajaran','Ceramah','Khutbah','Buku','Artikel','Siaran langsung','Kontak'],
-  ph:'Cari pelajaran, buku, atau artikel',none:'Tidak ada hasil dalam contoh ini',latest:'Pelajaran terbaru',last:'Pelajaran terakhir',week:'Pelajaran pekanan',say:'Pelajarannya di Masjid Nabawi, buku, khutbah, dan artikelnya',nolesson:'Tidak ada pelajaran pada hari ini',golive:'Dengarkan siaran langsung',serm:'Khutbah pilihan',close:'Tutup',demo:'Ditambahkan dari halaman admin contoh',books:'Buku terbaru',sci:'Pelajaran menurut bidang',fa:'Faedah ringkas',lesson:'pelajaran',series:'seri',book:'Buku',more:'Baca selengkapnya',
+  ph:'Cari pelajaran, buku, atau artikel',none:'Tidak ada hasil dalam contoh ini',latest:'Pelajaran terbaru',last:'Pelajaran terakhir',week:'Pelajaran pekanan',say:'Pelajarannya di Masjid Nabawi, buku, khutbah, dan artikelnya',nolesson:'Tidak ada pelajaran pada hari ini',golive:'Dengarkan siaran langsung',serm:'Khutbah pilihan',close:'Tutup',demo:'Ditambahkan dari halaman admin contoh',books:'Buku terbaru',sci:'Pelajaran menurut bidang',fa:'Faedah ringkas',lesson:'pelajaran',series:'seri',book:'Buku',more:'Baca selengkapnya',menu:'Menu',cats:'Bidang ilmu',vb:[['Dengarkan','8235 pelajaran dalam 292 seri'],['Baca','Buku dan artikel'],['Hadiri','Pelajaran pekanan di Masjid Nabawi']],tr:'“Sampaikanlah dariku walau satu ayat.”',src:'Rasulullah ﷺ. Diriwayatkan oleh al-Bukhari',
   foot:'Contoh usulan desain. Judul dan jumlah diambil dari situs saat ini, al-badr.net.'}
 };
 const SCI=[[{ar:'الحديث',en:'Hadith',id:'Hadis'},29,2254,11],[{ar:'العقيدة',en:'Creed',id:'Akidah'},128,2014,9],[{ar:'الآداب والأخلاق',en:'Manners and character',id:'Adab dan akhlak'},42,1038,72],[{ar:'التفسير وعلوم القرآن',en:'Tafsir and Quran sciences',id:'Tafsir dan ilmu Al-Qur’an'},20,981,14],[{ar:'الأذكار والأدعية',en:'Adhkar and duas',id:'Zikir dan doa'},10,410,238],[{ar:'الفقه وأصوله',en:'Fiqh and its principles',id:'Fikih dan usul fikih'},33,297,118],[{ar:'السيرة',en:'Prophetic biography',id:'Sirah'},5,156,240],[{ar:'دروس بالإندونيسية',en:'Lessons in Indonesian',id:'Pelajaran bahasa Indonesia'},25,1085,274]];
@@ -262,7 +378,7 @@ const AUDIO=S+'/download/esound/choroohat/ibanah-sugra/05.mp3';
 const st={d:'a',t:'auto',l:'ar'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('dirs')||'{}'))}catch(e){}
 if(!localStorage.getItem('dirs')){const n=(navigator.language||'ar').slice(0,2);st.l=T[n]?n:'ar'}
-const h=new URLSearchParams(location.hash.slice(1));for(const k of 'dtlo')if(h.get(k))st[k]=h.get(k); // o=1: عرض تصميم واحد بلا قائمة الاتجاهات
+const h=new URLSearchParams(location.hash.slice(1));for(const k of 'dtlo')if(h.get(k))st[k]=h.get(k); if(!'abcdef'.includes(st.d)||st.d.length!==1)st.d='a';if(!T[st.l])st.l='ar'; // o=1: عرض تصميم واحد بلا قائمة التصاميم
 const mq=matchMedia('(prefers-color-scheme: dark)');
 
 const ar=s=>`<span class="ar" lang="ar">${esc(s)}</span>`;
@@ -284,6 +400,11 @@ const ext=u=>u[0]==='#'?`href="${u}"`:`href="${u}" target="_blank" rel="noopener
 const nav=()=>`<nav aria-label="${L().nav[0]}"><ul>${L().nav.map((x,i)=>`<li><a ${ext(NAVTO[i])}${i?'':' aria-current="page"'}>${x}</a></li>`).join('')}</ul></nav>`;
 const search=()=>`<div class="search" role="search"><input type="search" id="q" autocomplete="off" aria-label="${L().ph}" placeholder="${L().ph}"><div class="res" id="res" aria-live="polite"></div></div>`;
 const lnk=(p,inner,c='')=>`<a class="${c}" ${ext(S+p)}>${inner}</a>`;
+
+const menu=()=>`<div class="bar"><span class="ic">${mark('currentColor')}</span><button class="mb" aria-expanded="false">${L().menu}</button>${nav()}</div>`;
+const name2=()=>st.l==='ar'?L().name.replace(' بن ',' بن<br>'):L().name;
+const subj=()=>`<section class="subj"><h2>${L().sci}</h2><ul>${SCI.map(x=>`<li>${lnk('/category/'+x[3],`${x[0][st.l]}<span>${x[2]} ${L().lesson}</span>`)}</li>`).join('')}</ul></section>`;
+const rest=()=>`<div class="duo"><section id="books"><h2>${L().books}</h2>${rows('book',5)}</section><section id="fawaid"><h2>${L().fa}</h2>${rows('article',5)}</section></div><section class="sm"><h2>${L().serm}</h2>${rows('sermon',5)}</section>`;
 
 function scene(){ // رواق بعقود مخططة وكرسي الدرس
   const W=1600,H=540,n=5,step=W/n,floor=452,spring=232; let s='';
@@ -323,6 +444,17 @@ b:()=>{const t=L();return `<div class="B"><header id="top"><div class="wrap bar"
 c:()=>{const t=L();return `<div class="C"><header id="top"><div class="wrap">${nav()}<div class="who"><p class="off">${t.off}</p><h1>${t.name}</h1><p class="say">${t.say}</p>${search()}</div></div>${shelf8()}</header>
  <main class="wrap">${weekSec()}<section class="late" id="lessons"><h2>${t.latest}</h2>${rows('lesson',6)}</section>
  <div class="three"><section id="fawaid"><h2>${t.fa}</h2>${rows('article',4)}</section><section><h2>${t.serm}</h2>${rows('sermon',4)}</section><section id="books"><h2>${t.books}</h2>${rows('book',4)}</section></div><p class="foot">${t.foot}</p></main></div>`.replaceAll('، ',st.l==='ar'?'، ':', ')}
+,
+d:()=>{const t=L();return `<div class="N D"><header id="top"><div class="bar"><div class="wrap">${menu()}</div></div><div id="hero6"><svg id="scn" aria-hidden="true"></svg>
+ <div class="who"><p class="off">${t.off}</p><h1>${name2()}</h1><p class="say">${t.say}</p>${search()}</div>
+ <section class="bay r"><h2>${t.cats}</h2><ul>${SCI.map(x=>`<li>${lnk('/category/'+x[3],x[0][st.l])}</li>`).join('')}</ul></section><section class="bay l"><h2>${t.latest}</h2>${rows('lesson',5)}</section></div></header>
+ <main class="wrap">${weekSec()}<div class="low">${subj()}<section id="lessons"><h2>${t.latest}</h2>${rows('lesson',6)}</section></div>${rest()}<p class="foot">${t.foot}</p></main></div>`},
+e:()=>{const t=L();return `<div class="N E"><header id="top"><div id="hero6"><svg id="scn" aria-hidden="true"></svg><div class="wrap bar"><div class="brand"><small>${t.off}</small><h1>${t.name}</h1></div>${menu()}</div>
+ <div class="say"><p id="focal" class="ar" lang="ar">بَلِّغُوا عَنِّي وَلَوْ آيَةً</p>${t.tr?`<p class="tr">${t.tr}</p>`:''}<p class="src">${t.src}</p><div class="lg">${[['ar','العربية'],['en','English'],['id','Indonesia']].map(x=>`<button data-lang="${x[0]}" lang="${x[0]}" aria-pressed="${st.l===x[0]}">${x[1]}</button>`).join('')}</div></div></div></header>
+ <main class="wrap">${search()}<div class="verbs">${[`<section id="lessons">|${rows('lesson',5)}`,`<section id="books">|${rows('book',3)}${rows('article',3)}`,`<section id="live">|${daysBar()}<div class="panel" id="panel" aria-live="polite">${panel()}</div>`].map((x,i)=>x.replace('|',()=>`<h2>${t.vb[i][0]}</h2><p>${t.vb[i][1]}</p>`)+'</section>').join('')}</div>
+ ${subj()}<section class="sm"><h2>${t.serm}</h2>${rows('sermon',5)}</section><p class="foot">${t.foot}</p></main></div>`},
+f:()=>{const t=L();return `<div class="N F"><header id="top"><div id="hero6"><svg id="scn" aria-hidden="true"></svg><div class="wrap">${menu()}<div class="who"><p class="off">${t.off}</p><h1>${st.l==='ar'?`<span class="n1">${t.name}</span>`:t.name}</h1>${search()}</div></div></div></header>
+ <main class="wrap"><div class="duo">${weekSec()}<section id="lessons"><h2>${t.latest}</h2>${rows('lesson',5)}</section></div>${subj()}${rest()}<p class="foot">${t.foot}</p></main></div>`}
 };
 // تطبيع عربي: الهمزات والتشكيل والتاء المربوطة لا تعيق البحث
 const norm=s=>s.normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
@@ -334,13 +466,16 @@ function wire(){const q=document.getElementById('q'),r=document.getElementById('
   r.innerHTML=f.length?f.map(x=>go(x,`${ttl(x)}<span>${esc(kind[x.type](x))}</span>`)).join(''):`<p>${t.none}</p>`};
  q.onkeydown=e=>{if(e.key==='Escape'){q.value='';r.innerHTML=''}}}
 const girih=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#d9ae62" stroke-width="1.2"><path d="M50 18 59 28 73 27 72 41 82 50 72 59 73 73 59 72 50 82 41 72 27 73 28 59 18 50 28 41 27 27 41 28zM50 0V18M50 82V100M0 50H18M82 50H100M0 0 27 27M100 0 73 27M0 100 27 73M100 100 73 73M50 0 27 27M50 0 73 27M0 50 27 27M0 50 27 73M100 50 73 27M100 50 73 73M50 100 27 73M50 100 73 73"/></svg>')}")`;
-function paint(){document.querySelector('[data-k=d]').hidden=st.o==='1';const e=document.documentElement;e.dataset.d=st.d;e.dataset.theme=st.t==='auto'?(mq.matches?'dark':'light'):st.t;e.lang=st.l;e.dir=st.l==='ar'?'rtl':'ltr';e.style.setProperty('--girih',girih);
- document.getElementById('app').innerHTML=R[st.d]();wire();
- document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st[s.dataset.k]===b.dataset.v)));
- document.getElementById('fav').href='data:image/svg+xml,'+encodeURIComponent(mark({a:'#c08f3d',b:'#12866a',c:'#8a2432'}[st.d]));
+function paint(){document.querySelector('.picks').hidden=st.o==='1';const e=document.documentElement;e.dataset.d=st.d;e.dataset.theme=st.t==='auto'?(mq.matches?'dark':'light'):st.t;e.lang=st.l;e.dir=st.l==='ar'?'rtl':'ltr';e.style.setProperty('--girih',girih);
+ document.getElementById('app').innerHTML=R[st.d]();wire();drawScene(st.d,e.dataset.theme);
+ document.querySelectorAll('[data-k]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st[s.dataset.k]===b.dataset.v)));
+ document.getElementById('fav').href='data:image/svg+xml,'+encodeURIComponent(mark({a:'#c08f3d',b:'#12866a',c:'#8a2432',d:'#1f4a5f',e:'#0c6b5c',f:'#8f4636'}[st.d]));
  try{localStorage.setItem('dirs',JSON.stringify(st))}catch(e){}}
-document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[s.dataset.k]=b.dataset.v;paint();if(s.dataset.k==='d')scrollTo(0,0)});
-document.getElementById('app').onclick=e=>{const d=e.target.closest('[data-day]'),o=e.target.closest('[data-open]');
+const ob=document.querySelector('.optb');ob.onclick=()=>ob.setAttribute('aria-expanded',document.getElementById('opts').classList.toggle('open'));
+document.querySelectorAll('[data-k]').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[s.dataset.k]=b.dataset.v;paint();if(s.dataset.k==='d')scrollTo(0,0)});
+document.getElementById('app').onclick=e=>{const d=e.target.closest('[data-day]'),o=e.target.closest('[data-open]'),m=e.target.closest('.mb'),g6=e.target.closest('[data-lang]');
+ if(m)m.setAttribute('aria-expanded',m.parentNode.querySelector('nav').classList.toggle('open'));
+ if(g6){st.l=g6.dataset.lang;paint();document.querySelector(`[data-lang=${st.l}]`).focus()}
  if(d){day=+d.dataset.day;document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.day===day));document.getElementById('panel').innerHTML=panel()}
  if(o){const i=db.items.find(x=>x.id===o.dataset.open),g=document.getElementById('dlg');if(!i)return;const bd=(i.body&&(i.body[st.l]||i.body.ar))||'';
   g.innerHTML=`<h2 id="dlgt">${ttl(i)}${i.n?' '+esc(i.n):''}</h2><p class="m">${L().demo}</p>${i.img?`<img src="${esc(i.img)}" alt="">`:''}<p class="bd" dir="auto">${esc(bd)}</p>${i.file?`<p class="m" dir="auto">${esc(i.file)}</p>`:''}<button>${L().close}</button>`;g.querySelector('button').onclick=()=>g.close();g.showModal()}};
