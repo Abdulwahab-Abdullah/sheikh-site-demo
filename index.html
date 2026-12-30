@@ -149,14 +149,13 @@ section{scroll-margin-top:80px}
 .board{height:24px;background:linear-gradient(var(--wood2),var(--wood) 40%);box-shadow:0 16px 26px -6px rgb(0 0 0/.42);position:relative}
 .C h2{font-size:1.5rem;font-weight:500;line-height:1.6}
 .C .wk{margin-top:76px}
-.gantt{margin-top:18px}
-.gantt .hd,.gantt .ln{display:grid;grid-template-columns:repeat(7,1fr);gap:0 4px}
-.gantt .hd span{text-align:center;padding:8px 2px;font-size:1rem;font-weight:400;color:var(--mute);border-bottom:1px solid var(--line)}
-.gantt .hd .now{color:var(--accent);font-weight:600;border-bottom:3px solid var(--accent)}
-.gantt .it{margin-top:14px}
-.gantt .bar{background:var(--accent);color:var(--onacc);border-radius:5px;min-height:64px;padding:12px 20px;display:flex;flex-direction:column;justify-content:center;line-height:1.6;font-weight:500;overflow-wrap:anywhere}
-.gantt small{font-size:1rem;font-weight:300}
-.gantt .cap{display:none}
+.C .days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:18px}
+.C .days button{min-height:58px;padding:6px 4px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-weight:400;line-height:1.4;transition:border-color .2s}
+.C .days button:hover{border-color:var(--accent)}
+.C .days [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:600}
+.C .days .now::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:3px auto 0}
+.C .wk .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 28px;margin-top:10px}
+.C .panel li>span{font-size:1.1875rem;font-weight:500}.C .panel .pl{font-weight:300}
 .C .late{margin-top:72px}
 .C .late :is(a,button){font-size:1.125rem;padding-block:17px}
 .C .three{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:72px}
@@ -222,7 +221,7 @@ dialog button{margin-top:22px;min-height:46px;padding:6px 26px;border-radius:8px
   .C .who{padding-block:14px 34px}.C .wk,.C .late,.C .three{margin-top:56px}
   .shelf8{flex-wrap:wrap;width:calc(100% - 24px);gap:0 3px}.shelf8 li{flex:1 1 calc(25% - 3px);min-width:0;border-bottom:16px solid var(--wood);margin-bottom:18px;box-shadow:3px 0 0 var(--wood),-3px 0 0 var(--wood),0 12px 14px -8px rgb(0 0 0/.45)}
   .vol{height:236px;padding:52px 4px 46px}.vol b{font-size:1.125rem;line-height:1.5}.vol span{font-size:.8125rem}[lang=en] .vol b,[lang=id] .vol b{font-size:.875rem;overflow-wrap:anywhere}.board{display:none}
-  .gantt .hd span{font-size:.75rem}.gantt .bar{min-height:16px;padding:0}.gantt .bar>*{display:none}.gantt .cap{display:block;line-height:1.6;margin-bottom:7px;font-weight:500}.gantt .it{margin-top:20px}
+  .C .days{grid-template-columns:repeat(4,1fr);gap:7px}.C .days button{min-height:52px;font-size:1rem}.C .wk .panel{padding:14px 18px}
   .panel li{grid-template-columns:1fr}
   .A nav a{min-height:48px}
   .A .shelf{gap:10px}.A .bk{font-size:.9375rem;padding:10px;line-height:1.6}
@@ -279,8 +278,6 @@ const daysBar=f=>`<div class="days">${DAYS[st.l].map((n,d)=>`<button data-day="$
 const weekSec=()=>`<section class="wk" id="live"><h2 class="t">${L().week}</h2>${daysBar()}<div class="panel" id="panel" aria-live="polite">${panel()}</div></section>`;
 const LEA=['--l1','--l2','--l4','--l3','--l2','--l1','--l3','--l4'],HT=[372,350,362,340,356,344,330,352];
 const shelf8=()=>`<ul class="shelf8" id="shelf">${SCI.map((x,i)=>`<li style="--w:${Math.sqrt(x[2]).toFixed(1)}">${lnk('/category/'+x[3],`<b>${x[0][st.l]}</b><span>${x[2]} ${L().lesson}</span>`,'vol').replace('<a ',`<a style="--lea:var(${LEA[i]});--h:${HT[i]}px" `)}</li>`).join('')}</ul><div class="board"></div>`;
-const runs=ds=>[...ds].sort((a,b)=>a-b).reduce((a,d)=>{const l=a[a.length-1];l&&l[1]===d-1?l[1]=d:a.push([d,d]);return a},[]);
-const gantt=()=>`<div class="gantt"><div class="hd">${DAYS[st.l].map((n,d)=>`<span class="${d===riyadhDay()?'now':''}">${n}</span>`).join('')}</div>${db.week.map(w=>{const tx=`<span>${ar(w.t)}</span><small>${TIMES[w.time][st.l]}، ${plc(w)}</small>`;return `<div class="it"><div class="cap">${tx.replace('</span><small>','</span><br><small>')}</div><div class="ln">${runs(w.days).map(([a,b])=>`<div class="bar" style="grid-column:${a+1}/${b+2}">${tx}</div>`).join('')}</div></div>`}).join('')||`<p>${L().nolesson}</p>`}</div>`;
 const L=()=>T[st.l];
 const NAVTO=['#top','#lessons',S+'/sub/220',S+'/sub/20','#books',S+'/muqolats/5','#live',S+'/contact'];
 const ext=u=>u[0]==='#'?`href="${u}"`:`href="${u}" target="_blank" rel="noopener"`;
@@ -324,7 +321,7 @@ b:()=>{const t=L();return `<div class="B"><header id="top"><div class="wrap bar"
  <div class="two"><section id="fawaid"><h2>${t.fa}</h2>${rows('article',5)}</section><section id="books"><h2>${t.books}</h2>${rows('book',5)}</section></div>
  <p class="foot">${t.foot}</p></main></div>`.replaceAll('، ',st.l==='ar'?'، ':', ')},
 c:()=>{const t=L();return `<div class="C"><header id="top"><div class="wrap">${nav()}<div class="who"><p class="off">${t.off}</p><h1>${t.name}</h1><p class="say">${t.say}</p>${search()}</div></div>${shelf8()}</header>
- <main class="wrap"><section class="wk" id="live"><h2>${t.week}</h2>${gantt()}<a class="golive" ${ext(S+'/streaming')}>${t.golive}</a></section><section class="late" id="lessons"><h2>${t.latest}</h2>${rows('lesson',6)}</section>
+ <main class="wrap">${weekSec()}<section class="late" id="lessons"><h2>${t.latest}</h2>${rows('lesson',6)}</section>
  <div class="three"><section id="fawaid"><h2>${t.fa}</h2>${rows('article',4)}</section><section><h2>${t.serm}</h2>${rows('sermon',4)}</section><section id="books"><h2>${t.books}</h2>${rows('book',4)}</section></div><p class="foot">${t.foot}</p></main></div>`.replaceAll('، ',st.l==='ar'?'، ':', ')}
 };
 // تطبيع عربي: الهمزات والتشكيل والتاء المربوطة لا تعيق البحث
